@@ -123,7 +123,7 @@ class SongManager {
 	void addToFavorites();
 	std::vector<std::string>& getFavorites();
 	bool isInFavorites(const std::string&);
-	bool isVanillaSongInVanillaFavorites(const int);
+	static bool isVanillaSongInVanillaFavorites(const int);
 	void setOverride(const std::string&);
 	std::string getOverrideSong();
 	bool isOverride() const;

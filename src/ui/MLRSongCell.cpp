@@ -101,12 +101,38 @@ bool MLRSongCell::init(const SongData& songData, const bool isEven, const bool i
 
 	if (songData.isFromJukeboxDirectory) {
 		// dont modify songnamelabel, add gradient
-		cocos2d::CCLayerGradient* jukeboxGradient = cocos2d::CCLayerGradient::create({96, 96, 96, 128}, {0, 0, 0, 0});
-		jukeboxGradient->setContentSize({356.f, this->getContentHeight() / 4.f});
+		cocos2d::CCSprite* jukeboxGradient = cocos2d::CCSprite::createWithSpriteFrameName("d_gradient_01_001.png");
+		jukeboxGradient->setColor({96, 96, 96});
+		jukeboxGradient->setScaleX(356.f / jukeboxGradient->getContentWidth());
+		jukeboxGradient->setScaleY(this->getContentHeight() / 4.f / jukeboxGradient->getContentHeight());
+		jukeboxGradient->setFlipY(true);
 		jukeboxGradient->ignoreAnchorPointForPosition(false);
 		jukeboxGradient->setAnchorPoint({.5f, 1.f});
 		jukeboxGradient->setID("jukebox-gradient"_spr);
 		this->addChildAtPosition(jukeboxGradient, geode::Anchor::Top);
+		jukeboxGradient->runAction(geode::cocos::CallFuncExt::create([foo = geode::Ref(jukeboxGradient)]() {
+			foo->setZOrder(0);
+			foo->runAction(geode::cocos::CallFuncExt::create([bar = foo]() {
+				bar->setZOrder(0);
+			}));
+		}));
+	} else if (SongManager::isVanillaSongInVanillaFavorites(songData.songID)) {
+		// dont modify songnamelabel, add gradient
+		cocos2d::CCSprite* vanillaGradient = cocos2d::CCSprite::createWithSpriteFrameName("d_gradient_01_001.png");
+		vanillaGradient->setColor({255, 69, 69});
+		vanillaGradient->setScaleX(356.f / vanillaGradient->getContentWidth());
+		vanillaGradient->setScaleY(this->getContentHeight() / 3.f / vanillaGradient->getContentHeight());
+		vanillaGradient->setFlipY(true);
+		vanillaGradient->ignoreAnchorPointForPosition(false);
+		vanillaGradient->setAnchorPoint({.5f, 1.f});
+		vanillaGradient->setID("vanilla-favorite-gradient"_spr);
+		this->addChildAtPosition(vanillaGradient, geode::Anchor::Top);
+		vanillaGradient->runAction(geode::cocos::CallFuncExt::create([foo = geode::Ref(vanillaGradient)]() {
+			foo->setZOrder(0);
+			foo->runAction(geode::cocos::CallFuncExt::create([bar = foo]() {
+				bar->setZOrder(0);
+			}));
+		}));
 	}
 
 	if (songData.isInNonVanillaNGMLSongLocation && !songData.isFromConfigOrAltDir && songData.couldPossiblyExistInMusicDownloadManager && !songData.isFromJukeboxDirectory) songNameLabel->setSkewX(10.f);
@@ -182,6 +208,12 @@ bool MLRSongCell::init(const SongData& songData, const bool isEven, const bool i
 	divider->setID(fmt::format("song-cell-divider"_spr));
 
 	this->setOpacity(255);
+
+	this->m_menu->setZOrder(2);
+	this->m_songNameLabel->setZOrder(2);
+	if (this->m_extraInfoLabl) this->m_extraInfoLabl->setZOrder(2);
+	this->m_divider->setZOrder(2);
+	this->m_playButton->setZOrder(2);
 
 	MLRSongCell::checkIfCurrentSong(); // call immediately
 	this->schedule(schedule_selector(MLRSongCell::checkIfCurrentSongScheduler), .125f); // schedule this function less often

@@ -216,7 +216,7 @@ bool SongManager::isInFavorites(const std::string& song) {
 }
 
 bool SongManager::isVanillaSongInVanillaFavorites(const int songID) {
-	return songID > 0 && MusicDownloadManager::sharedState() && MusicDownloadManager::sharedState()->m_favoriteSongs.contains(songID);
+	return songID != std::numeric_limits<int>::max() && songID > 0 && MusicDownloadManager::sharedState() && MusicDownloadManager::sharedState()->m_favoriteSongs.contains(songID);
 }
 
 void SongManager::setOverride(const std::string& path) {

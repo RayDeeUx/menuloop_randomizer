@@ -388,10 +388,12 @@ bool SongListLayer::init() {
 	InfoAlertButton* infoBtn = InfoAlertButton::create(
 		"Menu Loop Randomizer - Help/FAQ",
 		"Gold song names are <cy>favorited</c> songs.\n"
+		"(Songs from the Music Library/Newgrounds marked\n"
+		"as favorites through vanilla GD have a <cr>red</c> gradient instead.)\n"
 		"The <cg>currently playing song</c> is highlighted in green.\n"
 		"Italics indicate a song from the Music Library or Newgrounds\n"
 		"that was found outside of its expected location.\n"
-		"Dark gradients OR random letters/numbers indicate a song\n"
+		"Dark gray gradients OR random letters/numbers indicate a song\n"
 		"from Jukebox (usually an NONG), <c_>OR</c> (very rarely) that someone else messed up.\n\n"
 		"Controls include <cl>shuffling songs</c>, <cl>copying the current song's name</c>,\n"
 		"<cl>going back one song</c>, or <cl>opening the control panel</c>.\n\n"
