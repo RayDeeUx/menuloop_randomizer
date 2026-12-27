@@ -387,16 +387,21 @@ bool SongListLayer::init() {
 	infoMenu->setContentSize({24.f * .75f, 23.f * .75f});
 	InfoAlertButton* infoBtn = InfoAlertButton::create(
 		"Menu Loop Randomizer - Help/FAQ",
-		"Gold = <cy>favorited</c>. Green = <cg>current</c>.\n"
-		"Italics = NG/ML song stored in an unexpected place.\n"
-		"Dark gradients OR random letters/numbers = Jukebox/NONG, <c_>OR</c> someone else goofed up.\n"
-		"Controls: <cl>shuffle</c>, <cl>copy name</c>, <cl>previous song</c>, <cl>control panel</c>.\n\n"
+		"Gold song names are <cy>favorited</c> songs.\n"
+		"The <cg>currently playing song</c> is highlighted in green.\n"
+		"Italics indicate a song from the Music Library or Newgrounds\n"
+		"that was found outside of its expected location.\n"
+		"Dark gradients OR random letters/numbers indicate a song\n"
+		"from Jukebox (usually an NONG), <c_>OR</c> (very rarely) that someone else messed up.\n\n"
+		"Controls include <cl>shuffling songs</c>, <cl>copying the current song's name</c>,\n"
+		"<cl>going back one song</c>, or <cl>opening the control panel</c>.\n\n"
 		"<cy>Q: Make this mod act more closely to Spotify!</c>\n"
 		"A: <c_>No. Never. This mod will NOT mimic Spotify.</c>\n\n"
-		"<cy>Q: Will you ever support accent marks in song names?</c>\n"
+		"<cy>Q: Will you ever support Latin diacritics or Cyrillic characters?</c>\n"
 		"A: <c_>No. Never. Don't ever ask that again.</c>",
 		.75f
 	);
+	infoBtn->m_textScale = .65f;
 	infoMenu->addChildAtPosition(infoBtn, geode::Anchor::Center);
 	infoMenu->setPosition({layerSize - 3.f});
 	infoMenu->setLayout(geode::RowLayout::create()->setAutoScale(false)->setAxis(geode::Axis::Row)->setGap(.0f));

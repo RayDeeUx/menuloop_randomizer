@@ -101,6 +101,7 @@ bool SongControlMenu::init() {
 	this->m_infoMenu->setLayout(geode::RowLayout::create()->setAutoScale(false)->setAxis(geode::Axis::Row)->setGap(.0f));
 	this->m_infoMenu->setContentSize({24.f * .75f, 23.f * .75f});
 	this->m_infoButton = InfoAlertButton::create("Menu Loop Randomizer - Debug/FAQ", SongControlMenu::generateInfoAlertButtonDescription(), .75f);
+	this->m_infoButton->m_textScale = .75f;
 	this->m_infoMenu->addChildAtPosition(this->m_infoButton, geode::Anchor::Center);
 	this->m_infoMenu->setPosition({layerSize - 3.f});
 	this->m_infoMenu->setID("control-panel-info-menu"_spr);
@@ -771,7 +772,11 @@ std::string SongControlMenu::generateInfoAlertButtonDescription() {
 		"Platform: <cl>{}</c> | Constant Shuffle Mode: <cl>{}</c>\n"
 		"Current playlist file: <cl>{}</c> (Loaded: <cl>{}</c>)\n\n"
 		"<cy>Q: Why can I only go back one song?</c>\n"
-		"A: You're randomizing <co>menu loops</c>, not using a mini-VLC/mini-Spotify. Deal with it.\n<c_>This is a non-negotiable solution.</c>\n\n"
+		"A: You're randomizing <co>menu loops</c>.\n"
+		"This mod is NOT meant to be a mini-VLC/mini-Spotify.\n"
+		"<c_>Deal with it. Non-negotiable answer.</c>\n\n"
+		"<cy>Q: Will this mod support Latin diacritics or Cyrillic characters?</c>\n"
+		"A: <c_>No. Never. Don't ever ask that again.</c>\n\n"
 		"<cy>Q: Makes this mod act more like Spotify\n"
 		"or EditorMusic, but with the menu loop!</c>\n"
 		"A: <c_>No. Never.</c>",
