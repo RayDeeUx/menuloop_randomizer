@@ -511,6 +511,7 @@ void Utils::populateVector(const bool customSongs, const std::filesystem::path& 
 
 void Utils::parseSongInformationForSongManager(SongToSongData& songToSongData, const std::vector<std::string>& blacklist, const std::vector<std::string>& favorites, std::error_code ec, std::error_code ed, MusicDownloadManager* mdm, const std::string& dummyJukeboxPath, const std::string& hypotheticalPathWhereMDMSongsAreStored, std::error_code ea, const std::string_view song) {
 	SongType songType = SongType::Regular;
+	// do NOT use SongManager shortcut functions for these lines. const std::vector references in self-recursing func call
 	if (std::ranges::find(blacklist.begin(), blacklist.end(), song) != blacklist.end()) songType = SongType::Blacklisted;
 	else if (std::ranges::find(favorites.begin(), favorites.end(), song) != favorites.end()) songType = SongType::Favorited;
 

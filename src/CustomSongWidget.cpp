@@ -53,18 +53,26 @@ class $modify(MenuLoopCSWHook, CustomSongWidget) {
 		if (!mdm || !mdm->isSongDownloaded(songID)) return;
 
 		if (SongListLayer* foo = CCScene::get()->getChildByType<SongListLayer>(0); foo) {
+			// legacy geode::Popup::onClose logic from back when the lead devs made Popup::onClose private for some fucking reason
+			/*
 			geode::Popup::CloseEvent(foo).send();
 			foo->setKeypadEnabled(false);
 			foo->setTouchEnabled(false);
 			foo->removeFromParent();
+			*/
+			foo->onClose(nullptr);
 		}
 
 		if (SongControlMenu* bar = CCScene::get()->getChildByType<SongControlMenu>(0); bar) {
 			if (bar->m_osu && MenuLayer::get() && !MenuLayer::get()->isVisible()) MenuLayer::get()->setVisible(true);
+			// legacy geode::Popup::onClose logic from back when the lead devs made Popup::onClose private for some fucking reason
+			/*
 			geode::Popup::CloseEvent(bar).send();
 			bar->setKeypadEnabled(false);
 			bar->setTouchEnabled(false);
 			bar->removeFromParent();
+			*/
+			bar->onClose(nullptr);
 		}
 
 		if (CCScene::get() && CCScene::get()->getChildByType<AndroidUI>(0) && songManager.qolModIntegrationSuccessful) CCScene::get()->getChildByType<AndroidUI>(0)->removeMeAndCleanup();

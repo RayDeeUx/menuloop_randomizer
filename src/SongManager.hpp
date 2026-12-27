@@ -118,9 +118,12 @@ class SongManager {
 	void addToBlacklist(const std::string&);
 	void addToBlacklist();
 	std::vector<std::string>& getBlacklist();
+	bool isInBlacklist(const std::string&);
 	void addToFavorites(const std::string&);
 	void addToFavorites();
 	std::vector<std::string>& getFavorites();
+	bool isInFavorites(const std::string&);
+	bool isVanillaSongInVanillaFavorites(const int);
 	void setOverride(const std::string&);
 	std::string getOverrideSong();
 	bool isOverride() const;

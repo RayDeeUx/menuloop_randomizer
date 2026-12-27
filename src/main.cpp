@@ -434,19 +434,27 @@ public:
 	static void closeSongListLayer() {
 		SongListLayer* foo = CCScene::get()->getChildByType<SongListLayer>(0);
 		if (!foo) return;
+		// legacy geode::Popup::onClose logic from back when the lead devs made Popup::onClose private for some fucking reason
+		/*
 		geode::Popup::CloseEvent(foo).send();
 		foo->setKeypadEnabled(false);
 		foo->setTouchEnabled(false);
 		foo->removeFromParent();
+		*/
+		foo->onClose(nullptr);
 	}
 	static void closeSongControlMenu() {
 		SongControlMenu* foo = CCScene::get()->getChildByType<SongControlMenu>(0);
 		if (!foo) return;
 		if (foo->m_osu && MenuLayer::get() && !MenuLayer::get()->isVisible()) MenuLayer::get()->setVisible(true);
+		// legacy geode::Popup::onClose logic from back when the lead devs made Popup::onClose private for some fucking reason
+		/*
 		geode::Popup::CloseEvent(foo).send();
 		foo->setKeypadEnabled(false);
 		foo->setTouchEnabled(false);
 		foo->removeFromParent();
+		*/
+		foo->onClose(nullptr);
 	}
 	static bool vobecidedCheck() {
 		return SongManager::get().getVobecidedJota() && (Utils::isVobecidedJotaPlaying() || !Utils::menuLoopIsNotPausedAndIsPlaying());

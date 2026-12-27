@@ -126,8 +126,8 @@ namespace SongControl {
 		const std::string& currentSong = songManager.getCurrentSong();
 		if (FMODAudioEngine::get()->getActiveMusic(0) != currentSong) return;
 
-		if (const std::vector<std::string>& favorites = songManager.getFavorites(); std::ranges::find(favorites.begin(), favorites.end(), currentSong) != favorites.end()) return Utils::newNotification("You've already favorited this song! :D");
-		if (const std::vector<std::string>& blacklist = songManager.getBlacklist(); std::ranges::find(blacklist.begin(), blacklist.end(), currentSong) != blacklist.end()) return SongControl::woahThereBuddy("You've already blacklisted this song. Double-check your <cl>blacklist.txt</c> again.");
+		if (songManager.isInFavorites(currentSong)) return Utils::newNotification("You've already favorited this song! :D");
+		if (songManager.isInBlacklist(currentSong)) return SongControl::woahThereBuddy("You've already blacklisted this song. Double-check your <cl>blacklist.txt</c> again.");
 
 		geode::log::info("favoriting: {}", currentSong);
 
@@ -167,8 +167,8 @@ namespace SongControl {
 
 		if (FMODAudioEngine::get()->getActiveMusic(0) != songBeingBlacklisted) return;
 
-		if (const std::vector<std::string>& blacklist = songManager.getBlacklist(); std::ranges::find(blacklist.begin(), blacklist.end(), songBeingBlacklisted) != blacklist.end()) return SongControl::woahThereBuddy("You've already blacklisted this song. Double-check your <cl>blacklist.txt</c> again.");
-		if (const std::vector<std::string>& favorites = songManager.getFavorites(); std::ranges::find(favorites.begin(), favorites.end(), songBeingBlacklisted) != favorites.end()) return SongControl::woahThereBuddy("You've already favorited this song! Double-check your <cl>favorites.txt</c> again.");
+		if (songManager.isInBlacklist(songBeingBlacklisted)) return SongControl::woahThereBuddy("You've already blacklisted this song. Double-check your <cl>blacklist.txt</c> again.");
+		if (songManager.isInFavorites(songBeingBlacklisted)) return SongControl::woahThereBuddy("You've already favorited this song! Double-check your <cl>favorites.txt</c> again.");
 
 		geode::log::info("blacklisting: {}", songBeingBlacklisted);
 

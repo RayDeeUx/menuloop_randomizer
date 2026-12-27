@@ -179,34 +179,44 @@ std::string SongManager::getHeldSong() {
 
 void SongManager::addToBlacklist(const std::string& song) {
 	if (!SongManager::getOverrideSong().empty()) return;
-	if (std::ranges::find(m_favorites.begin(), m_favorites.end(), song) != m_favorites.end()) return geode::log::info("tried to blacklist a favorited song: {}", song);
+	if (SongManager::isInBlacklist(song)) return geode::log::info("tried to blacklist a blacklisted song: {}", song);
+	if (SongManager::isInFavorites(song)) return geode::log::info("tried to blacklist a favorited song: {}", song);
 	m_blacklist.push_back(song);
 }
 
 void SongManager::addToBlacklist() {
-	if (!SongManager::getOverrideSong().empty()) return;
-	if (std::ranges::find(m_favorites.begin(), m_favorites.end(), m_currentSong) != m_favorites.end()) return geode::log::info("tried to blacklist a favorited song: {}", m_currentSong);
-	m_blacklist.push_back(m_currentSong);
+	SongManager::addToBlacklist(m_currentSong);
 }
 
 std::vector<std::string>& SongManager::getBlacklist() {
 	return m_blacklist;
 }
 
+bool SongManager::isInBlacklist(const std::string& song) {
+	return std::ranges::find(m_blacklist.begin(), m_blacklist.end(), song) != m_blacklist.end();
+}
+
 void SongManager::addToFavorites(const std::string& song) {
 	if (!SongManager::getOverrideSong().empty()) return;
-	if (std::ranges::find(m_blacklist.begin(), m_blacklist.end(), song) != m_blacklist.end()) return geode::log::info("tried to favorite a blacklisted song: {}", song);
+	if (SongManager::isInBlacklist(song)) return geode::log::info("tried to favorite a blacklisted song: {}", song);
+	if (SongManager::isInFavorites(song)) return geode::log::info("tried to favorite a favorited song: {}", song);
 	m_favorites.push_back(song);
 }
 
 void SongManager::addToFavorites() {
-	if (!SongManager::getOverrideSong().empty()) return;
-	if (std::ranges::find(m_blacklist.begin(), m_blacklist.end(), m_currentSong) != m_blacklist.end()) return geode::log::info("tried to favorite a blacklisted song: {}", m_currentSong);
-	m_favorites.push_back(m_currentSong);
+	SongManager::addToFavorites(m_currentSong);
 }
 
 std::vector<std::string>& SongManager::getFavorites() {
 	return m_favorites;
+}
+
+bool SongManager::isInFavorites(const std::string& song) {
+	return std::ranges::find(m_favorites.begin(), m_favorites.end(), song) != m_favorites.end();
+}
+
+bool SongManager::isVanillaSongInVanillaFavorites(const int songID) {
+	return songID > 0 && MusicDownloadManager::sharedState() && MusicDownloadManager::sharedState()->m_favoriteSongs.contains(songID);
 }
 
 void SongManager::setOverride(const std::string& path) {
