@@ -403,7 +403,7 @@ bool SongListLayer::init() {
 		"A: <c_>No. Never. Don't ever ask that again.</c>",
 		.75f
 	);
-	infoBtn->m_textScale = .65f;
+	infoBtn->m_textScale = .6f;
 	infoMenu->addChildAtPosition(infoBtn, geode::Anchor::Center);
 	infoMenu->setPosition({layerSize - 3.f});
 	infoMenu->setLayout(geode::RowLayout::create()->setAutoScale(false)->setAxis(geode::Axis::Row)->setGap(.0f));
